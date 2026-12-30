@@ -80,6 +80,8 @@ export function runChecks(dir) {
   const files = trackedFiles(dir);
   const lines = rules?.split('\n').length ?? 0;
   const secrets = filesWithSecrets(dir, files);
+  const notIgnored = ['.env', '.env.local'].filter(
+    (name) => git(dir, 'check-ignore', '-q', '--no-index', name).status !== 0);
 
   return [
     verdict('test-command', 1, TEST_COMMAND.test(rules ?? ''),
@@ -99,9 +101,9 @@ export function runChecks(dir) {
     verdict('git', 5, git(dir, 'rev-parse', '--verify', '-q', 'HEAD').status === 0,
       'Git has a commit to go back to',
       'Make a first commit, so you can undo changes'),
-    verdict('env-ignored', 6, git(dir, 'check-ignore', '-q', '--no-index', '.env').status === 0,
-      '.env is ignored by Git',
-      'Add .env to .gitignore'),
+    verdict('env-ignored', 6, notIgnored.length === 0,
+      '.env and .env.local are ignored by Git',
+      `Add ${notIgnored.join(' and ')} to .gitignore`),
     verdict('secrets', 6, secrets.length === 0,
       'No known key patterns in tracked files',
       `Possible secret in: ${secrets.join(', ')}. Remove it and replace the key`),

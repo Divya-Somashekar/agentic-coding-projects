@@ -11,7 +11,7 @@ const cli = fileURLToPath(new URL('../bin/agent-ready.js', import.meta.url));
 
 const READY = {
   'AGENTS.md': '# Rules\n- Run tests: `npm test`\n',
-  '.gitignore': '.env\n',
+  '.gitignore': '.env*\n',
   'test/app.test.js': '// a test\n',
 };
 
@@ -69,6 +69,11 @@ test('a folder that is not a Git repo fails the undo check', (t) => {
 
 test('a .env file that is not ignored fails', (t) => {
   assert.equal(status(repo(t, {}), 'env-ignored'), 'fail');
+});
+
+test('ignoring .env but not .env.local fails', (t) => {
+  assert.equal(status(repo(t, { '.gitignore': '.env\n' }), 'env-ignored'), 'fail');
+  assert.equal(status(repo(t, { '.gitignore': '.env\n.env.local\n' }), 'env-ignored'), 'pass');
 });
 
 test('a committed .env file fails', (t) => {

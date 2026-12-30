@@ -23,7 +23,7 @@ Add `--json` for output that a script can read. The exit code is `0` when every 
 | Write project rules once | `AGENTS.md` exists and has 200 lines or fewer |
 | Let tests protect you | The repo has test files |
 | Use Git as your undo button | There is at least one commit |
-| Keep secrets and permissions tight | `.env` is ignored, no known key patterns are tracked, and the Codex config does not give full access |
+| Keep secrets and permissions tight | `.env` and `.env.local` are ignored, no known key patterns are tracked, and the Codex config does not give full access |
 | Keep the context small | Every skill in `.agents/skills` has a name and a description |
 
 Planning is a habit too, but a tool can't see it in a repo.
