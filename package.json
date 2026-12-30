@@ -1,0 +1,10 @@
+{
+  "name": "agent-ready",
+  "version": "0.1.0",
+  "description": "Check whether a repository is ready for AI coding agents.",
+  "type": "module",
+  "private": true,
+  "bin": { "agent-ready": "bin/agent-ready.js" },
+  "scripts": { "test": "node --test --test-reporter=spec" },
+  "engines": { "node": ">=20" }
+}
