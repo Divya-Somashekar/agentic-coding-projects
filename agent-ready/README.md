@@ -9,8 +9,8 @@ Check whether a repository is ready for AI coding agents, in one command.
 You need Node.js 20 or newer and Git. There are no packages to install.
 
 ```
-git clone https://github.com/Divya-Somashekar/agent-ready.git
-node agent-ready/bin/agent-ready.js path/to/your/repo
+git clone https://github.com/Divya-Somashekar/agentic-coding-projects.git
+node agentic-coding-projects/agent-ready/bin/agent-ready.js path/to/your/repo
 ```
 
 Add `--json` for output that a script can read. The exit code is `0` when every check passes, `1` when something needs fixing and `2` for wrong usage, so it also works in CI.

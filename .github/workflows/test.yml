@@ -17,4 +17,4 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
       - run: npm test
-      - run: node bin/agent-ready.js .
+      - run: node agent-ready/bin/agent-ready.js .
