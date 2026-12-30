@@ -35,8 +35,10 @@ function repo(t, files, { git = true, force = false } = {}) {
 const status = (dir, id) => runChecks(dir).find((c) => c.id === id).status;
 
 test('a prepared repo has no failed checks', (t) => {
-  const failed = runChecks(repo(t, READY)).filter((c) => c.status === 'fail');
-  assert.deepEqual(failed, []);
+  const checks = runChecks(repo(t, READY));
+  // Without this line the test also passes when nothing is checked at all.
+  assert.equal(checks.filter((c) => c.status === 'pass').length, 7);
+  assert.deepEqual(checks.filter((c) => c.status === 'fail'), []);
 });
 
 test('missing AGENTS.md fails', (t) => {
@@ -109,5 +111,6 @@ test('the exit code is 0 when ready, 1 when not, 2 for a bad path', (t) => {
 
 test('--json prints valid JSON', (t) => {
   const out = spawnSync(process.execPath, [cli, repo(t, READY), '--json'], { encoding: 'utf8' }).stdout;
-  assert.equal(JSON.parse(out).failed, 0);
+  const { passed, failed } = JSON.parse(out);
+  assert.deepEqual({ passed, failed }, { passed: 7, failed: 0 });
 });
